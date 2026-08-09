@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "accuracy": 0.6916666666666667,
+    "macro_precision": 0.34491078259497254,
+    "macro_recall": 0.364507858764167,
+    "macro_f1": 0.35190199660707294,
+    "weighted_precision": 0.6754332692540075,
+    "weighted_recall": 0.6916666666666667,
+    "weighted_f1": 0.6788158144877663,
+    "total_samples": 1080
+  },
+  "per_class": {
+    "not-sarcasm": {
+      "precision": 0.7803992740471869,
+      "recall": 0.7014681892332789,
+      "f1": 0.738831615120275,
+      "support": 613
+    },
+    "text-sarcasm": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 7
+    },
+    "image-sarcasm": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 41
+    },
+    "multi-sarcasm": {
+      "precision": 0.5992438563327032,
+      "recall": 0.7565632458233891,
+      "f1": 0.6687763713080168,
+      "support": 419
+    }
+  }
+}

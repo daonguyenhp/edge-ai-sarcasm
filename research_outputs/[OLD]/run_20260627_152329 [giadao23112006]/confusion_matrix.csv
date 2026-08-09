@@ -1,0 +1,5 @@
+true/pred,not-sarcasm,text-sarcasm,image-sarcasm,multi-sarcasm
+not-sarcasm,430,0,0,183
+text-sarcasm,3,0,0,4
+image-sarcasm,16,0,0,25
+multi-sarcasm,102,0,0,317

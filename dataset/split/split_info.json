@@ -1,0 +1,20 @@
+{
+    "source": "h:\\My Drive\\[HK262] NCKH\\dataset\\vimmsd-train.json",
+    "test_ratio": 0.1,
+    "seed": 42,
+    "total_samples": 10805,
+    "train_samples": 9725,
+    "test_samples": 1080,
+    "train_label_counts": {
+        "not-sarcasm": 5456,
+        "text-sarcasm": 69,
+        "image-sarcasm": 398,
+        "multi-sarcasm": 3802
+    },
+    "test_label_counts": {
+        "not-sarcasm": 606,
+        "text-sarcasm": 8,
+        "image-sarcasm": 44,
+        "multi-sarcasm": 422
+    }
+}

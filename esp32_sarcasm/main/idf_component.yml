@@ -1,0 +1,9 @@
+# idf_component.yml — đặt trong main/
+# Khai báo dependency tới component TFLM chính thức của Espressif
+# (đã tích hợp sẵn ESP-NN để tăng tốc Conv2D trên kiến trúc Xtensa LX7 của
+# ESP32-S3, đúng như IDEA.md mô tả).
+#
+# Sau khi thêm file này, chạy `idf.py reconfigure` hoặc `idf.py build` để
+# component manager tự tải về thư mục managed_components/.
+dependencies:
+  espressif/esp-tflite-micro: "*"

@@ -1,0 +1,36 @@
+# sdkconfig.defaults
+# ====================
+# Cấu hình tối thiểu để bật PSRAM trên ESP32-S3 — BẮT BUỘC phải có, nếu không
+# heap_caps_malloc(..., MALLOC_CAP_SPIRAM) trong app_main.cc sẽ luôn thất bại.
+#
+# !!! TODO: các giá trị dưới đây giả định module PSRAM chuẩn Octal SPI (phổ
+# biến trên board ESP32-S3-WROOM-1 N16R8/N8R8). NẾU BOARD CỦA BẠN DÙNG PSRAM
+# chuẩn Quad SPI (ít phổ biến hơn), cần đổi CONFIG_SPIRAM_MODE_OCT thành
+# CONFIG_SPIRAM_MODE_QUAD. Xác nhận qua datasheet board hoặc lệnh
+# `idf.py menuconfig` -> Component config -> ESP PSRAM để chọn đúng qua UI
+# thay vì sửa tay file này.
+
+CONFIG_IDF_TARGET="esp32s3"
+
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# Cho phép cấp phát PSRAM lớn ngay từ đầu (cần cho Tensor Arena vài trăm KB - vài MB)
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
+
+# Tăng stack cho main task vì TFLM có thể dùng đệ quy sâu khi build graph
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# Invoke() ~1.4s/mẫu; nhiều mẫu liên tiếp có thể đói IDLE0 nếu timeout ~5s.
+# 10s + vTaskDelay giữa các mẫu trong app_main.cc → hết cảnh báo TWDT.
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# Flash + partition: binary ~7MB (model TFLite nhúng) — không dùng single factory 1MB mặc định
+# N16R8 = 16MB flash. Nếu board N8R8 (8MB), đổi thành CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+# và sửa partitions.csv: factory Size = 0x7F0000
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

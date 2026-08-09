@@ -1,0 +1,20 @@
+{
+  "test_samples": 1080,
+  "unlabeled_test_json": "H:\\My Drive\\[HK262] NCKH\\test_accurancy\\vimmsd-test-unlabeled.json",
+  "pytorch": {
+    "accuracy": 0.6694444444444444,
+    "macro_f1": 0.3420177298461444,
+    "weighted_f1": 0.6565810053002303
+  },
+  "keras": {
+    "accuracy": 0.6694444444444444,
+    "macro_f1": 0.3420177298461444,
+    "weighted_f1": 0.6565810053002303
+  },
+  "comparison": {
+    "prediction_mismatch_count": 0,
+    "prediction_mismatch_rate": 0.0,
+    "accuracy_gap": 0.0
+  },
+  "tensorflow_import_error": null
+}

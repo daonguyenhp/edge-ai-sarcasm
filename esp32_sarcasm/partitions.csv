@@ -1,0 +1,8 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# App ~7.1MB (model_int8 nhúng trong model_data.cc) — mặc định factory 1MB sẽ overflow.
+# Bảng này cần FLASH ≥ 8MB. Board N16R8 (16MB) dùng Size factory 0x800000 (8MB).
+# Nếu board chỉ có 8MB flash (N8R8): đổi Size factory thành 0x7F0000 và
+# CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y trong sdkconfig.defaults.
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x800000,

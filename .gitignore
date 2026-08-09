@@ -1,0 +1,133 @@
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+.venv/
+venv/
+env/
+ENV/
+
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets / env
+.env
+.env.*
+!.env.example
+
+# =============================================================================
+# OS / cloud sync (Google Drive, Windows, macOS)
+# =============================================================================
+desktop.ini
+Thumbs.db
+ehthumbs.db
+.DS_Store
+*.lnk
+
+# =============================================================================
+# IDE / editor
+# =============================================================================
+.idea/
+*.swp
+*.swo
+*~
+
+# Keep shared VS Code settings optional; ignore local-only files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# =============================================================================
+# Large datasets & media (do not push raw ViMMSD assets)
+# Keep: JSON annotations, split scripts, small metadata (.txt, .json)
+# =============================================================================
+dataset/**/train-images/
+dataset/**/dev-images/
+dataset/**/test-images/
+dataset/**/selected/
+dataset/**/1400pic/
+dataset/**/*.jpg
+dataset/**/*.jpeg
+dataset/**/*.png
+dataset/**/*.webp
+dataset/**/*.zip
+dataset/raw_data.zip
+
+# Pretrained word vectors (multi-GB)
+fasttext/
+*.vec
+*.vec.gz
+*.bin
+
+# =============================================================================
+# Model weights & binary artifacts (use Git LFS or external storage)
+# Keep: run_config.json, metrics JSON/CSV, small report figures if desired
+# =============================================================================
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.hdf5
+*.keras
+*.onnx
+*.pb
+*.tflite
+*.npy
+*.npz
+*.safetensors
+
+# Generated C blobs from TFLite (often tens of MB)
+**/model_data.cc
+**/test_samples.cc
+
+# Local evaluation image dumps
+evaluate/1400pic/
+evaluate/**/*.jpg
+evaluate/**/*.jpeg
+evaluate/**/*.png
+quantization/representative_images/
+
+# =============================================================================
+# Training / experiment outputs (weights heavy; metrics light)
+# =============================================================================
+research_outputs/**/*.pth
+research_outputs/**/*.h5
+research_outputs/**/*.npy
+research_outputs/**/*.tflite
+research_outputs/[OLD]/
+
+# =============================================================================
+# ESP-IDF (rebuild locally; do not commit build trees)
+# =============================================================================
+esp32_sarcasm/build/
+esp32_sarcasm/managed_components/
+esp32_sarcasm/sdkconfig
+esp32_sarcasm/sdkconfig.old
+esp32_sarcasm/dependencies.lock
+
+# Flash / serial dumps
+*.bin
+!**/partitions.csv
+
+# =============================================================================
+# Logs & temporary files
+# =============================================================================
+*.log
+*_log.txt
+tmp/
+temp/
+.cache/
